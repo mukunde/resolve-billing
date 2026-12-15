@@ -12,6 +12,14 @@ dist/
 .venv/
 venv/
 
+# --- Editors and operating systems ----------------------------------------
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini
+
 # --- Tests and tools -------------------------------------------------------
 .pytest_cache/
 .ruff_cache/
