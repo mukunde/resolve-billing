@@ -16,5 +16,12 @@
 - Everything in this repository — code, README, ADRs, docs, commit
   messages — is in English. Customer messages in evaluation cases and
   fixtures, and quoted third-party text, keep their own language.
-- Run `pytest` and `ruff check` before committing.
+- Before committing, run what CI runs (`CONTRIBUTING.md`, section 3):
+  `ruff check .`, `pytest -q`,
+  `python -m evals.runner --engine mock --min-fully-correct 51 --baseline evals/baselines/mock.json`
+  and `python -m evals.coverage --check`.
+- While working, run one file or one test rather than the whole suite:
+  `pytest tests/unit/test_masking.py -q`, or
+  `pytest tests/unit/test_masking.py -k "<part of a test name>"`; `pytest -m "not e2e"`
+  skips the tests that start the service as a real process.
 - Never commit `PLAN.md`, `notes/`, `.env` or any credential.

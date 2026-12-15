@@ -47,6 +47,7 @@ The product's current behaviour is described under
 ruff check .
 pytest
 python -m evals.runner --engine mock --min-fully-correct 51 --baseline evals/baselines/mock.json
+python -m evals.coverage --check
 ```
 
 The floor and baseline are the ones CI enforces; a change that moves a case
